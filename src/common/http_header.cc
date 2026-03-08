@@ -563,7 +563,7 @@ namespace Pistache::Http::Header
             // opaqueTag goes in quotes
             if (opaqueTag.size() < 2 || opaqueTag.front() != '"' || opaqueTag.back() != '"')
             {
-                throw std::runtime_error("Invalid ETag format");
+                throw std::runtime_error("Invalid ETan format");
             }
             //  return value without quotes
             return opaqueTag.substr(1, opaqueTag.size() - 2);
