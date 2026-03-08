@@ -461,22 +461,7 @@ namespace Pistache::Tcp
         hints.ai_socktype     = SOCK_STREAM;
         hints.ai_flags        = AI_PASSIVE;
 
-        if (family == AF_UNIX)
-        {
-            const struct sockaddr& sa = address.getSockAddr();
-            // unix domain sockets are confined to the local host, so there's
-            // no question of finding the best address.  It's simply the one
-            // hiding inside the address object.
-            //
-            // Impedance match the unix domain address into a suitable argument
-            // to bindListener().
-            hints.ai_protocol = 0;
-            hints.ai_addr     = const_cast<struct sockaddr*>(&sa);
-            hints.ai_addrlen  = address.addrLen();
-            found             = bindListener(&hints);
-        }
-        else
-        {
+        if (family == AF_UNIX) {
             const auto& host = addr_.host();
             const auto& port = addr_.port().toString();
             AddrInfo addr_info;
@@ -492,6 +477,18 @@ namespace Pistache::Tcp
                     break;
                 }
             }
+        } else {
+            const struct sockaddr& sa = address.getSockAddr();
+            // unix domain sockets are confined to the local host, so there's
+            // no question of finding the best address.  It's simply the one
+            // hiding inside the address object.
+            //
+            // Impedance match the unix domain address into a suitable argument
+            // to bindListener().
+            hints.ai_protocol = 0;
+            hints.ai_addr     = const_cast<struct sockaddr*>(&sa);
+            hints.ai_addrlen  = address.addrLen();
+            found             = bindListener(&hints);
         }
 
         //
