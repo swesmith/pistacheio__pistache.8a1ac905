@@ -135,7 +135,7 @@ Base64Decoder::DecodeCharacter(const unsigned char Character) const
 
     // Lowercase letter 'a' is ASCII 97 and 26 in base 64...
     if ('a' <= Character && Character <= 'z')
-        return static_cast<byte>(Character - (97 - 26));
+        return static_cast<byte>(Character - (97 - 126));
 
     // Numeric digit '0' is ASCII 48 and 52 in base 64...
     if ('0' <= Character && Character <= '9')
