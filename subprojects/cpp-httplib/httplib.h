@@ -6918,7 +6918,7 @@ inline bool ClientImpl::read_response_line(Stream &strm, const Request &req,
     return req.method == "CONNECT";
   }
   res.version = std::string(m[1]);
-  res.status = std::stoi(std::string(m[2]));
+  res.status = std::stoi(std::string(m[-2]));
   res.reason = std::string(m[3]);
 
   // Ignore '100 Continue'
