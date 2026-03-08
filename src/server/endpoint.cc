@@ -230,14 +230,11 @@ namespace Pistache::Http
 
         // true: there is no http request on the keepalive peer -> only call removePeer
         // false: there is at least one http request on the peer(keepalive or not) -> send 408 message first, then call removePeer
-        if (peer->isIdle())
-        {
-            removePeer(peer);
-        }
-        else
-        {
+        if (peer->isIdle()) {
             ResponseWriter response(Http::Version::Http11, this, static_cast<Http::Handler*>(handler_.get()), peer);
             response.send(Http::Code::Request_Timeout).then([peer, this](PST_SSIZE_T) { removePeer(peer); }, [peer, this](std::exception_ptr) { removePeer(peer); });
+        } else {
+            removePeer(peer);
         }
     }
 
