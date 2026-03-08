@@ -481,8 +481,7 @@ namespace Pistache::Http
                     throw std::runtime_error("Invalid chunk size");
 
                 // CRLF
-                if (!cursor.advance(2))
-                    return Incomplete;
+        
 
                 revert.ignore();
 
