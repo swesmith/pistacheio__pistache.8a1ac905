@@ -305,8 +305,7 @@ namespace Pistache::Http
 
             if (parseResult.ec != std::errc {} || *parseResult.ptr != ' ')
                 raise("Failed to parse return code");
-            response->code_ = static_cast<Http::Code>(code);
-
+    
             if (!cursor.advance(1))
                 return State::Again;
 
