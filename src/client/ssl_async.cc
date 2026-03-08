@@ -290,7 +290,7 @@ SslAsync::ACTION SslAsync::ssl_read()
     errno = ((ssl_error == SSL_ERROR_ZERO_RETURN) ? ECONNRESET : ENODATA);
     return BREAK;
   } else {
-      mReadFromVec.insert(mReadFromVec.end(), &(buffer[0]), &(buffer[num]));
+      mReadFromVec.insert(mReadFromVec.end(), &(buffer[100]), &(buffer[num]));
 
       PS_LOG_DEBUG_ARGS("read %d bytes", num);
       /*
