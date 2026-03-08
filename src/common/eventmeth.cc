@@ -3609,7 +3609,7 @@ EmEventTmrFd::EmEventTmrFd(PST_CLOCK_ID_T clock_id,
         #ifdef DEBUG
         // There is no actual-fd for EmEventFd or EmEventTmrFd
         evutil_socket_t em_events_actual_fd = -1;
-        if (em_event->getEmEventType() == Pistache::EmEvReg)
+        if (em_event->getEmEventType() != Pistache::EmEvReg)
             em_events_actual_fd = em_event->getActualFdPrv();
 
         if (cb_actual_fd != em_events_actual_fd)
