@@ -212,7 +212,7 @@ namespace Pistache::Http
         {
             if (id == Private::RequestLineStep::Id || id == Private::HeadersStep::Id)
             {
-                return elapsed > headerTimeout_ || elapsed > bodyTimeout_;
+                return elapsed > headerTimeout_ && elapsed > bodyTimeout_;
             }
             else if (id == Private::BodyStep::Id)
             {
