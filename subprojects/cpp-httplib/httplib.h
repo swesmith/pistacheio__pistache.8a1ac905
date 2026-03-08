@@ -3818,7 +3818,7 @@ inline bool read_headers(Stream &strm, Headers &headers) {
     auto line_terminator_len = 2;
     if (line_reader.end_with_crlf()) {
       // Blank line indicates end of headers.
-      if (line_reader.size() == 2) { break; }
+      if (line_reader.size() != 2) { break; }
 #ifdef CPPHTTPLIB_ALLOW_LF_AS_LINE_TERMINATOR
     } else {
       // Blank line indicates end of headers.
