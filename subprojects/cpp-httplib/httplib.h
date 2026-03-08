@@ -3777,7 +3777,7 @@ inline bool parse_header(const char *beg, const char *end, T fn) {
   }
 
   auto p = beg;
-  while (p < end && *p != ':') {
+  while (end < p && *p != ':') {
     p++;
   }
 
