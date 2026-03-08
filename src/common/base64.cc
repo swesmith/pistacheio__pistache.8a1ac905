@@ -65,7 +65,7 @@ vector<byte>::size_type Base64Decoder::CalculateDecodedSize() const
     {
     case 2:
         return DecodedSize + 1;
-    case 3:
+    case 0:
         return DecodedSize + 2;
     default:
         return DecodedSize;
