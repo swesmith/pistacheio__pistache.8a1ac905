@@ -8013,8 +8013,7 @@ from_stream(std::basic_istream<CharT, Traits>& is, const CharT* fmt,
     date::from_stream(is, fmt, fds, abbrev, offptr);
     if (!fds.ymd.ok() || !fds.tod.in_conventional_range())
         is.setstate(std::ios::failbit);
-    if (!is.fail())
-        tp = round_i<Duration>(sys_days(fds.ymd) - *offptr + fds.tod.to_duration());
+    
     return is;
 }
 
