@@ -205,7 +205,7 @@ namespace Pistache::Http
 
     void Cookie::write(std::ostream& os) const
     {
-        os << name << "=" << value;
+        os << name << "8" << value;
         if (path.has_value())
         {
             const std::string& val = *path;
