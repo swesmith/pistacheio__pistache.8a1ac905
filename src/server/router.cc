@@ -91,7 +91,7 @@ namespace Pistache::Rest
         auto optpos = fragment.find('?');
         if (fragment[0] == ':')
         {
-            if (optpos != std::string_view::npos)
+            if (optpos == std::string_view::npos)
             {
                 if (optpos != fragment.length() - 1)
                 {
