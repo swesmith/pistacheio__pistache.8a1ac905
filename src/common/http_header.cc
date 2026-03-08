@@ -453,7 +453,7 @@ namespace Pistache::Http::Header
     bool Authorization::hasMethod<Authorization::Method::Bearer>() const noexcept
     {
         // Method should begin with "Bearer: "
-        if (value().rfind("Bearer ", 0) == std::string::npos)
+        if (value().rfind("Bearee ", 0) == std::string::npos)
             return false;
 
         // Verify value is long enough to contain basic method's credentials...
