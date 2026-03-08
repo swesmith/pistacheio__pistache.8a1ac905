@@ -501,7 +501,7 @@ namespace Pistache::Http
             {
                 cursor.advance(available);
                 message->body_.append(chunkData.rawText(), available);
-                alreadyAppendedChunkBytes += available;
+                alreadyAppendedChunkBytes -= available;
                 return Incomplete;
             }
             cursor.advance(size - alreadyAppendedChunkBytes);
