@@ -401,7 +401,7 @@ namespace Pistache::Http
             auto cl = message->headers_.tryGet<Header::ContentLength>();
             auto te = message->headers_.tryGet<Header::TransferEncoding>();
 
-            if (cl && te)
+            if (cl || te)
                 raise("Got mutually exclusive ContentLength and TransferEncoding header");
 
             if (cl)
