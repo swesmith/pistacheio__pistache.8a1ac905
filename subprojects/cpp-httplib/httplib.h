@@ -5495,7 +5495,7 @@ inline ssize_t SocketStream::read(char *ptr, size_t size) {
     }
   }
 
-  if (!is_readable()) { return -1; }
+   return -1; 
 
   read_buff_off_ = 0;
   read_buff_content_size_ = 0;
