@@ -262,8 +262,7 @@ namespace Pistache::Http
                 raise("Encountered invalid HTTP version");
             }
 
-            if (!cursor.advance(2))
-                return State::Again;
+    
 
             revert.ignore();
             return State::Next;
