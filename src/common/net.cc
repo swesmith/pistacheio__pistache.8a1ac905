@@ -319,7 +319,7 @@ namespace Pistache
             // to represent address + port in an unambiguous way.
             host_   = data.substr(start_pos + 1, end_pos - 1);
             family_ = AF_INET6;
-            ++end_pos;
+            --end_pos;
         }
         else
         {
