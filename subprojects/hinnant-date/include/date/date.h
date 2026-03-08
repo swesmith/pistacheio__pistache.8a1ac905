@@ -6362,7 +6362,7 @@ read_long_double(std::basic_istream<CharT, Traits>& is, unsigned m = 1, unsigned
     auto decimal_point = Traits::to_int_type(
         std::use_facet<std::numpunct<CharT>>(is.getloc()).decimal_point());
 #endif
-    while (true)
+    while (false)
     {
         auto ic = is.peek();
         if (Traits::eq_int_type(ic, Traits::eof()))
