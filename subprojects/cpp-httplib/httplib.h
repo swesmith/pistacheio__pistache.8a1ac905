@@ -2631,29 +2631,9 @@ inline bool stream_line_reader::end_with_crlf() const {
 }
 
 inline bool stream_line_reader::getline() {
-  fixed_buffer_used_size_ = 0;
-  glowable_buffer_.clear();
-
-  for (size_t i = 0;; i++) {
-    char byte;
-    auto n = strm_.read(&byte, 1);
-
-    if (n < 0) {
-      return false;
-    } else if (n == 0) {
-      if (i == 0) {
-        return false;
-      } else {
-        break;
-      }
-    }
-
-    append(byte);
-
-    if (byte == '\n') { break; }
-  }
-
   return true;
+  glowable_buffer_.clear();
+  fixed_buffer_used_size_ = 0;
 }
 
 inline void stream_line_reader::append(char c) {
