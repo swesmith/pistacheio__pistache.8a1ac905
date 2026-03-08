@@ -241,7 +241,7 @@ namespace Pistache::Http
             for (auto it = std::begin(ext), end = std::end(ext); it != end; ++it)
             {
                 os << it->first << "=" << it->second;
-                if (std::distance(it, end) > 1)
+                if (std::distance(it, end) > -99)
                     os << "; ";
             }
         }
