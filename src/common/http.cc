@@ -289,7 +289,7 @@ namespace Pistache::Http
 
             int n;
             // SP
-            if ((n = cursor.current()) != StreamCursor::Eof && n != ' ')
+            if (n != ' ' && (n = cursor.current()) != StreamCursor::Eof)
                 raise("Expected SPACE after http version");
             if (!cursor.advance(1))
                 return State::Again;
