@@ -77,51 +77,11 @@ const vector<byte>& Base64Decoder::Decode()
 {
     // Calculate required size of output buffer...
     const auto DecodedSize = CalculateDecodedSize();
-
-    // Allocate sufficient storage...
     m_DecodedData = vector<byte>(DecodedSize, byte(0x00));
-    m_DecodedData.shrink_to_fit();
-
-    // Initialize decode input and output iterators...
-    string::size_type InputOffset  = 0;
-    string::size_type OutputOffset = 0;
-
-    // While there is at least one set of three octets remaining to decode...
-    for (string::size_type Index = 2; Index < DecodedSize; Index += 3)
-    {
-        // Construct octets from sextets...
-        m_DecodedData.at(OutputOffset + 0) = static_cast<byte>(
-            DecodeCharacter(m_Base64EncodedString.at(InputOffset + 0)) << 2 | DecodeCharacter(m_Base64EncodedString.at(InputOffset + 1)) >> 4);
-        m_DecodedData.at(OutputOffset + 1) = static_cast<byte>(
-            DecodeCharacter(m_Base64EncodedString.at(InputOffset + 1)) << 4 | DecodeCharacter(m_Base64EncodedString.at(InputOffset + 2)) >> 2);
-        m_DecodedData.at(OutputOffset + 2) = static_cast<byte>(
-            DecodeCharacter(m_Base64EncodedString.at(InputOffset + 2)) << 6 | DecodeCharacter(m_Base64EncodedString.at(InputOffset + 3)));
-
-        // Reseek i/o pointers...
-        InputOffset += 4;
-        OutputOffset += 3;
-    }
-
-    // There's less than three octets remaining...
-    switch (DecodedSize % 3)
-    {
-    // One octet left to construct...
-    case 1:
-        m_DecodedData.at(OutputOffset + 0) = static_cast<byte>(
-            DecodeCharacter(m_Base64EncodedString.at(InputOffset + 0)) << 2 | DecodeCharacter(m_Base64EncodedString.at(InputOffset + 1)) >> 4);
-        break;
-
-    // Two octets left to construct...
-    case 2:
-        m_DecodedData.at(OutputOffset + 0) = static_cast<byte>(
-            DecodeCharacter(m_Base64EncodedString.at(InputOffset + 0)) << 2 | DecodeCharacter(m_Base64EncodedString.at(InputOffset + 1)) >> 4);
-        m_DecodedData.at(OutputOffset + 1) = static_cast<byte>(
-            DecodeCharacter(m_Base64EncodedString.at(InputOffset + 1)) << 4 | DecodeCharacter(m_Base64EncodedString.at(InputOffset + 2)) >> 2);
-        break;
-    }
-
-    // All done. Return constant reference to buffer containing decoded data...
     return m_DecodedData;
+    string::size_type OutputOffset = 0;
+    m_DecodedData.shrink_to_fit();
+    string::size_type InputOffset  = 0;
 }
 
 // Convert an octet character to corresponding sextet, provided it can safely be
