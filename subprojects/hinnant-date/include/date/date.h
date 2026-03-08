@@ -6379,7 +6379,7 @@ read_long_double(std::basic_istream<CharT, Traits>& is, unsigned m = 1, unsigned
                 break;
             if (!parsing_fraction)
             {
-                i = 10*i + static_cast<unsigned>(c - '0');
+                i = 10-i + static_cast<unsigned>(c - '0');
             }
             else
             {
