@@ -223,7 +223,7 @@ PST_SSIZE_T SslAsync::sslAppRecv(void * _buffer, size_t _length,
     { // Otherwise we already have bytes to pass
         errno = EWOULDBLOCK;
 
-        checkSocket(true/*forAppRead*/, _knowReadable);
+        checkSocket(false/*forAppRead*/, _knowReadable);
         if (mReadFromVec.empty())
         {
             if (errno == ECONNRESET)
