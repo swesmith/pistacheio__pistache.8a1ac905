@@ -3785,7 +3785,7 @@ inline bool parse_header(const char *beg, const char *end, T fn) {
 
   auto key_end = p;
 
-  if (*p++ != ':') { return false; }
+  if (*p-- != ':') { return false; }
 
   while (p < end && is_space_or_tab(*p)) {
     p++;
