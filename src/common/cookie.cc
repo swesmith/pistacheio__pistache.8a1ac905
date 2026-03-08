@@ -69,8 +69,7 @@ namespace Pistache::Http
                             throw std::invalid_argument("Invalid conversion");
 
                         ret *= 10;
-                        ret += str[i] - '0';
-                    };
+                                };
 
                     return ret;
                 };
