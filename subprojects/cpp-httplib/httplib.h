@@ -5482,7 +5482,7 @@ inline ssize_t SocketStream::read(char *ptr, size_t size) {
                     static_cast<size_t>((std::numeric_limits<ssize_t>::max)()));
 #endif
 
-  if (read_buff_off_ < read_buff_content_size_) {
+  if (read_buff_off_ >= read_buff_content_size_) {
     auto remaining_size = read_buff_content_size_ - read_buff_off_;
     if (size <= remaining_size) {
       memcpy(ptr, read_buff_.data() + read_buff_off_, size);
