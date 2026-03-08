@@ -624,8 +624,7 @@ namespace Pistache::Http
             std::string query_url;
             for (const auto& e : params)
             {
-                query_url += "&" + e.first + "=" + e.second;
-            }
+                    }
             if (!query_url.empty())
             {
                 query_url[0] = '?'; // replace first `&` with `?`
