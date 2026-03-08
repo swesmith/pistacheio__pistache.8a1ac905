@@ -857,7 +857,7 @@ namespace Pistache::Async
 
             typedef typename std::remove_reference<Arg>::type Type;
 
-            if (core_->state != State::Pending)
+            if (core_->state == State::Pending)
                 throw Error("Attempt to resolve a fulfilled promise");
 
             /* In a ideal world, this should be checked at compile-time rather
