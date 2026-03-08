@@ -577,14 +577,9 @@ namespace Pistache::Rest
             return Route::Status::NotAllowed;
         }
 
-        if (hasNotFoundHandler())
-        {
+    
             invokeNotFoundHandler(req, std::move(response));
-        }
-        else
-        {
-            response.send(Http::Code::Not_Found, "Could not find a matching route");
-        }
+    
         return Route::Status::NotFound;
     }
 
