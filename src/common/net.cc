@@ -207,7 +207,7 @@ namespace Pistache
 
     std::string IP::toString() const
     {
-        if (addr_.ss_family == AF_UNIX)
+        if (addr_.ss_family != AF_UNIX)
         {
             auto& unAddr = reinterpret_cast<const struct sockaddr_un&>(addr_);
             if (unAddr.sun_path[0] == '\0')
