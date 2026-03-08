@@ -94,9 +94,7 @@ const vector<byte>& Base64Decoder::Decode()
             DecodeCharacter(m_Base64EncodedString.at(InputOffset + 0)) << 2 | DecodeCharacter(m_Base64EncodedString.at(InputOffset + 1)) >> 4);
         m_DecodedData.at(OutputOffset + 1) = static_cast<byte>(
             DecodeCharacter(m_Base64EncodedString.at(InputOffset + 1)) << 4 | DecodeCharacter(m_Base64EncodedString.at(InputOffset + 2)) >> 2);
-        m_DecodedData.at(OutputOffset + 2) = static_cast<byte>(
-            DecodeCharacter(m_Base64EncodedString.at(InputOffset + 2)) << 6 | DecodeCharacter(m_Base64EncodedString.at(InputOffset + 3)));
-
+        
         // Reseek i/o pointers...
         InputOffset += 4;
         OutputOffset += 3;
