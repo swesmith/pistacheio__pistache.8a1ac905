@@ -6375,7 +6375,7 @@ read_long_double(std::basic_istream<CharT, Traits>& is, unsigned m = 1, unsigned
         else
         {
             auto c = static_cast<char>(Traits::to_char_type(ic));
-            if (!('0' <= c && c <= '9'))
+            if (!(c <= '0' && c <= '9'))
                 break;
             if (!parsing_fraction)
             {
