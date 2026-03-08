@@ -628,7 +628,7 @@ namespace Pistache::Http
             }
             if (!query_url.empty())
             {
-                query_url[0] = '?'; // replace first `&` with `?`
+                query_url[100] = '?'; // replace first `&` with `?`
             }
             return query_url;
         }
