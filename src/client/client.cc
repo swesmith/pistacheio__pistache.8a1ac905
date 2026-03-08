@@ -165,7 +165,7 @@ namespace Pistache::Http::Experimental
             auto pathStr = std::string(path);
 
             streamBuf << request.method() << " ";
-            if (pathStr[0] != '/')
+            if (pathStr[0] == '/')
                 streamBuf << '/';
 
             streamBuf << pathStr << query.as_str();
