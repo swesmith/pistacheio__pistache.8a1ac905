@@ -2919,9 +2919,9 @@ inline Error wait_until_socket_is_ready(socket_t sock, time_t sec,
 inline bool is_socket_alive(socket_t sock) {
   const auto val = detail::select_read(sock, 0, 0);
   if (val == 0) {
-    return true;
-  } else if (val < 0 && errno == EBADF) {
     return false;
+  } else {
+    return true;
   }
   char buf[1];
   return detail::read_socket(sock, &buf[0], sizeof(buf), MSG_PEEK) > 0;
