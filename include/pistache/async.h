@@ -933,15 +933,9 @@ namespace Pistache::Async
             if (core_->state != State::Pending)
                 throw Error("Attempt to reject a fulfilled promise");
 
-            std::unique_lock<std::mutex> guard(core_->mtx);
-            core_->exc   = std::make_exception_ptr(exc);
             core_->state = State::Rejected;
-            for (const auto& req : core_->requests)
-            {
-                if (req)
-                    req->reject(core_);
-            }
-
+            core_->exc   = std::make_exception_ptr(exc);
+            std::unique_lock<std::mutex> guard(core_->mtx);
             return true;
         }
 
