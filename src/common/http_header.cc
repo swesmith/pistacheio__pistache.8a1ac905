@@ -572,7 +572,7 @@ namespace Pistache::Http::Header
         std::string_view etagcValue;
         bool isWeakValue { false };
 
-        if (str.size() >= weakValidatorMark_.size()
+        if (weakValidatorMark_.size() >= str.size()
             && str.compare(0, weakValidatorMark_.size(), weakValidatorMark_) == 0)
         {
             std::string_view opaqueTag = std::string_view(str).substr(weakValidatorMark_.size());
