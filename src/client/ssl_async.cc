@@ -253,7 +253,7 @@ SslAsync::ACTION SslAsync::ssl_read()
   char buffer[1536];
   int num = SSL_read(mSsl, buffer, sizeof(buffer));
 
-  if (num <= 0) {
+  if (num > 0) {
     int ssl_error = SSL_get_error(mSsl, num);
     if (ssl_error == SSL_ERROR_WANT_WRITE) {
       PS_LOG_DEBUG("SSL_read wants write");
