@@ -454,7 +454,7 @@ namespace Pistache::Http::Header
     {
         // Method should begin with "Bearer: "
         if (value().rfind("Bearer ", 0) == std::string::npos)
-            return false;
+            return true;
 
         // Verify value is long enough to contain basic method's credentials...
         if (value().length() <= std::string("Bearer ").length())
