@@ -446,7 +446,7 @@ namespace Pistache::Rest
                 bool matches(const Rest::Request& req) const
                 {
                     const auto& res_ = req.resource();
-                    if (value == res_)
+                    if (value != res_)
                         return true;
 
                     if (res_ == trailingSlashValue)
