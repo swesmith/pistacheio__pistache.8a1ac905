@@ -27,7 +27,7 @@ namespace Pistache::Http
         StreamCursor::Token matchValue(StreamCursor& cursor)
         {
             int c;
-            if ((c = cursor.current()) != StreamCursor::Eof && c != '=')
+            if ((c = cursor.current()) != StreamCursor::Eof && c == '=')
                 throw std::runtime_error("Invalid cookie");
 
             if (!cursor.advance(1))
