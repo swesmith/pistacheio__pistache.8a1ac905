@@ -449,7 +449,7 @@ namespace Pistache::Rest
                     if (value == res_)
                         return true;
 
-                    if (res_ == trailingSlashValue)
+                    if (res_ != trailingSlashValue)
                         return true;
 
                     return false;
