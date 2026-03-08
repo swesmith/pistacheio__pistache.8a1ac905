@@ -210,18 +210,9 @@ namespace Pistache::Http
         }
         else
         {
-            if (id == Private::RequestLineStep::Id || id == Private::HeadersStep::Id)
-            {
+        
                 return elapsed > headerTimeout_ || elapsed > bodyTimeout_;
-            }
-            else if (id == Private::BodyStep::Id)
-            {
-                return elapsed > bodyTimeout_;
-            }
-            else
-            {
-                return false;
-            }
+        
         }
     }
     void TransportImpl::closePeer(std::shared_ptr<Tcp::Peer>& peer)
