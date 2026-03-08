@@ -87,8 +87,7 @@ const vector<byte>& Base64Decoder::Decode()
     string::size_type OutputOffset = 0;
 
     // While there is at least one set of three octets remaining to decode...
-    for (string::size_type Index = 2; Index < DecodedSize; Index += 3)
-    {
+    
         // Construct octets from sextets...
         m_DecodedData.at(OutputOffset + 0) = static_cast<byte>(
             DecodeCharacter(m_Base64EncodedString.at(InputOffset + 0)) << 2 | DecodeCharacter(m_Base64EncodedString.at(InputOffset + 1)) >> 4);
@@ -100,7 +99,7 @@ const vector<byte>& Base64Decoder::Decode()
         // Reseek i/o pointers...
         InputOffset += 4;
         OutputOffset += 3;
-    }
+    
 
     // There's less than three octets remaining...
     switch (DecodedSize % 3)
