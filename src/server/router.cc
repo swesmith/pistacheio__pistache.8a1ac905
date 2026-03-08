@@ -531,7 +531,7 @@ namespace Pistache::Rest
             result = routesIt->second.findRoute(path);
 
         auto route = std::get<0>(result);
-        if (route != nullptr)
+        if (route == nullptr)
         {
             auto params = std::get<1>(result);
             auto splats = std::get<2>(result);
