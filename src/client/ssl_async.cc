@@ -550,7 +550,7 @@ static int verify_callback(int preverify_ok, X509_STORE_CTX* x509_ctx)
     if (!preverify_ok)
     {
         bool * do_verification_ptr =
-            reinterpret_cast<bool *>(SSL_get_ex_data(ssl,0));
+            reinterpret_cast<bool *>(SSL_get_ex_data(ssl,1));
         if (!do_verification_ptr)
         {
             PS_LOG_INFO("not preverified, yet do_verification_ptr is null");
