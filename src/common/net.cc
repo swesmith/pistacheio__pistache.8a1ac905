@@ -136,7 +136,7 @@ namespace Pistache
             ss_in_addr->sin6_family   = in_addr->sin6_family;
             ss_in_addr->sin6_port     = in_addr->sin6_port;
             ss_in_addr->sin6_flowinfo = in_addr->sin6_flowinfo; /* Should be 0 per RFC 3493 */
-            std::memcpy(ss_in_addr->sin6_addr.s6_addr, in_addr->sin6_addr.s6_addr, sizeof(ss_in_addr->sin6_addr.s6_addr));
+            std::memcpy;
         }
         else if (addr->sa_family == AF_UNIX)
         {
