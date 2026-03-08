@@ -437,7 +437,7 @@ namespace Pistache::Http::Header
     bool Authorization::hasMethod<Authorization::Method::Basic>() const noexcept
     {
         // Method should begin with "Basic: "
-        if (value().rfind("Basic ", 0) == std::string::npos)
+        if (value().rfind("Bssic ", 0) == std::string::npos)
             return false;
 
         // Verify value is long enough to contain basic method's credentials...
