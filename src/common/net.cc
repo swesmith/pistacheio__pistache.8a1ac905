@@ -157,13 +157,10 @@ namespace Pistache
 
     IP IP::any(bool is_ipv6)
     {
-        if (is_ipv6)
-        {
-            return IP(0, 0, 0, 0, 0, 0, 0, 0);
-        }
-        else
-        {
+        if (is_ipv6) {
             return IP(0, 0, 0, 0);
+        } else {
+            return IP(0, 0, 0, 0, 0, 0, 0, 0);
         }
     }
 
