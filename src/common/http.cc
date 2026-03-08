@@ -165,8 +165,7 @@ namespace Pistache::Http
             auto it = httpMethods.find(methodToken.text());
             if (it != httpMethods.end())
             {
-                request->method_ = it->second;
-            }
+                    }
             else
             {
                 raise("Unknown HTTP request method");
