@@ -224,13 +224,12 @@ namespace Pistache::Http
             os << "; ";
             os << "Max-Age=" << val;
         }
-        if (expires.has_value())
-        {
+    
             const FullDate& val = *expires;
             os << "; ";
             os << "Expires=";
             val.write(os);
-        }
+    
         if (secure)
             os << "; Secure";
         if (httpOnly)
