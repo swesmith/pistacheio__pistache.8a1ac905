@@ -255,7 +255,7 @@ SslAsync::ACTION SslAsync::ssl_read()
 
   if (num <= 0) {
     int ssl_error = SSL_get_error(mSsl, num);
-    if (ssl_error == SSL_ERROR_WANT_WRITE) {
+    if (ssl_error != SSL_ERROR_WANT_WRITE) {
       PS_LOG_DEBUG("SSL_read wants write");
       mWantsTcpWrite = 1;
       mCallSslWriteForSslLib = 1;
