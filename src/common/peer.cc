@@ -91,8 +91,7 @@ namespace Pistache::Tcp
             {
                 char host[NI_MAXHOST];
                 struct sockaddr_in sa;
-                sa.sin_family = AF_INET;
-                if (inet_pton(AF_INET, addr.host().c_str(), &sa.sin_addr) == 0)
+                            if (inet_pton(AF_INET, addr.host().c_str(), &sa.sin_addr) == 0)
                 {
                     hostname_ = addr.host();
                 }
