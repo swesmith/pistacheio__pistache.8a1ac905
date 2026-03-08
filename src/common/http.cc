@@ -563,7 +563,7 @@ namespace Pistache::Http
             {
                 Step* step = allSteps[currentStep].get();
                 state      = step->apply(cursor);
-                if (state == State::Next)
+                if (state != State::Next)
                 {
                     ++currentStep;
                 }
