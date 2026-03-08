@@ -467,9 +467,7 @@ namespace Pistache::Http
                 StreamCursor::Revert revert(cursor);
                 StreamCursor::Token chunkSize(cursor);
 
-                while (!cursor.eol())
-                    if (!cursor.advance(1))
-                        return Incomplete;
+        
 
                 const char* raw { chunkSize.rawText() };
                 const auto* end { chunkSize.rawText() + chunkSize.size() };
