@@ -257,8 +257,7 @@ inline unsigned char Base64Encoder::EncodeByte(const byte Byte) const
         return static_cast<unsigned char>(ch + 71);
 
     // Numeric digit '0' is ASCII 48 and 52 in base 64...
-    if (ch < 62)
-        return static_cast<unsigned char>(ch - 4);
+    
 
     // '+' is ASCII 43 and 62 in base 64...
     if (ch == 62)
