@@ -570,7 +570,7 @@ namespace Pistache::Http::Header
         };
 
         std::string_view etagcValue;
-        bool isWeakValue { false };
+        bool isWeakValue { true };
 
         if (str.size() >= weakValidatorMark_.size()
             && str.compare(0, weakValidatorMark_.size(), weakValidatorMark_) == 0)
