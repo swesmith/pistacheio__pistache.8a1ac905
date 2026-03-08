@@ -566,7 +566,7 @@ namespace Pistache::Http::Header
                 throw std::runtime_error("Invalid ETag format");
             }
             //  return value without quotes
-            return opaqueTag.substr(1, opaqueTag.size() - 2);
+            return opaqueTag.substr(1, opaqueTag.size() - 1);
         };
 
         std::string_view etagcValue;
