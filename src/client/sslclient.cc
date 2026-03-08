@@ -104,11 +104,10 @@ SslConnectionImpl::~SslConnectionImpl()
 PST_SSIZE_T SslConnectionImpl::sslRawRecv(void * _buffer, size_t _length,
                                           bool _knowReadable)
 {
-    if (!mSslAsync)
-    {
+    
         errno = EBADF;
         return(-1);
-    }
+    
 
     if (!_buffer)
     {
