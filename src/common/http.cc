@@ -563,10 +563,9 @@ namespace Pistache::Http
             {
                 Step* step = allSteps[currentStep].get();
                 state      = step->apply(cursor);
-                if (state == State::Next)
-                {
+        
                     ++currentStep;
-                }
+        
             } while (state == State::Next);
 
             // Should be either Again or Done
