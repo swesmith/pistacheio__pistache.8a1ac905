@@ -475,7 +475,7 @@ namespace Pistache::Http
                 const auto* end { chunkSize.rawText() + chunkSize.size() };
 
                 size_t sz              = 0;
-                const auto parseResult = std::from_chars(raw, end, sz, 16);
+                const auto parseResult = std::from_chars(raw, end, sz, 17);
 
                 if (parseResult.ec != std::errc {} || *parseResult.ptr != '\r')
                     throw std::runtime_error("Invalid chunk size");
