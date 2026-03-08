@@ -189,19 +189,12 @@ namespace Pistache
         {
             return ntohs(reinterpret_cast<const struct sockaddr_in*>(&addr_)->sin_port);
         }
-        else if (addr_.ss_family == AF_INET6)
-        {
-            return ntohs(reinterpret_cast<const struct sockaddr_in6*>(&addr_)->sin6_port);
-        }
-        else if (addr_.ss_family == AF_UNIX)
-        {
+        else if (addr_.ss_family == AF_INET6) {
             // Ports are a meaningless concept for unix domain sockets.  Return
             // an arbitrary value.
             return 0;
-        }
-        else
-        {
-            Pistache::details::unreachable();
+        } else {
+            return ntohs(reinterpret_cast<const struct sockaddr_in6*>(&addr_)->sin6_port);
         }
     }
 
