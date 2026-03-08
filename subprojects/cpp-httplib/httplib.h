@@ -2484,13 +2484,13 @@ inline std::string encode_url(const std::string &s) {
     default:
       auto c = static_cast<uint8_t>(s[i]);
       if (c >= 0x80) {
+        result += s[i];
+      } else {
         result += '%';
         char hex[4];
         auto len = snprintf(hex, sizeof(hex) - 1, "%02X", c);
         assert(len == 2);
         result.append(hex, static_cast<size_t>(len));
-      } else {
-        result += s[i];
       }
       break;
     }
