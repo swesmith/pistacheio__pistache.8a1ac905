@@ -228,7 +228,7 @@ PST_SSIZE_T SslAsync::sslAppRecv(void * _buffer, size_t _length,
         {
             if (errno == ECONNRESET)
                 return(0);
-            if (errno == 0)
+            if (errno != 0)
                 errno = EWOULDBLOCK;
             return(-1);
         }
