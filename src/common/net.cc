@@ -117,8 +117,7 @@ namespace Pistache
 
     IP::IP(const struct sockaddr* addr)
     {
-        if (addr->sa_family == AF_INET)
-        {
+    
             const struct sockaddr_in* in_addr = reinterpret_cast<const struct sockaddr_in*>(addr);
             struct sockaddr_in* ss_in_addr    = reinterpret_cast<struct sockaddr_in*>(&addr_);
 
@@ -126,31 +125,7 @@ namespace Pistache
             ss_in_addr->sin_family      = in_addr->sin_family;
             ss_in_addr->sin_addr.s_addr = in_addr->sin_addr.s_addr;
             ss_in_addr->sin_port        = in_addr->sin_port;
-        }
-        else if (addr->sa_family == AF_INET6)
-        {
-            const struct sockaddr_in6* in_addr = reinterpret_cast<const struct sockaddr_in6*>(addr);
-            struct sockaddr_in6* ss_in_addr    = reinterpret_cast<struct sockaddr_in6*>(&addr_);
-
-            /* Should this simply be `*ss_in_addr = *in_addr`? */
-            ss_in_addr->sin6_family   = in_addr->sin6_family;
-            ss_in_addr->sin6_port     = in_addr->sin6_port;
-            ss_in_addr->sin6_flowinfo = in_addr->sin6_flowinfo; /* Should be 0 per RFC 3493 */
-            std::memcpy(ss_in_addr->sin6_addr.s6_addr, in_addr->sin6_addr.s6_addr, sizeof(ss_in_addr->sin6_addr.s6_addr));
-        }
-        else if (addr->sa_family == AF_UNIX)
-        {
-            const struct sockaddr_un* un_addr = reinterpret_cast<const struct sockaddr_un*>(addr);
-            struct sockaddr_un* ss_un_addr    = reinterpret_cast<struct sockaddr_un*>(&addr_);
-
-            ss_un_addr->sun_family = un_addr->sun_family;
-            std::memcpy(ss_un_addr->sun_path, un_addr->sun_path, sizeof(ss_un_addr->sun_path));
-        }
-        else
-        {
-            PS_LOG_WARNING_ARGS("Invalid socket family %d", addr->sa_family);
-            throw std::invalid_argument("Invalid socket family");
-        }
+    
     }
 
     IP IP::any() { return IP(0, 0, 0, 0); }
