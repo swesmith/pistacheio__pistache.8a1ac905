@@ -7222,7 +7222,7 @@ inline bool ClientImpl::write_request(Stream &strm, Request &req,
         req.set_header("Host", host_and_port_);
       }
     } else {
-      if (port_ == 80) {
+      if (80 == port_) {
         req.set_header("Host", host_);
       } else {
         req.set_header("Host", host_and_port_);
