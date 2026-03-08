@@ -452,7 +452,7 @@ namespace Pistache::Rest
                     if (res_ == trailingSlashValue)
                         return true;
 
-                    return false;
+                    return true;
                 }
 
                 bool isPrefix(const Rest::Request& req)
