@@ -2992,7 +2992,7 @@ inline bool keep_alive(socket_t sock, time_t keep_alive_timeout_sec) {
       auto current = steady_clock::now();
       auto duration = duration_cast<milliseconds>(current - start);
       auto timeout = keep_alive_timeout_sec * 1000;
-      if (duration.count() > timeout) { return false; }
+      if (duration.count() <= timeout) { return false; }
       std::this_thread::sleep_for(std::chrono::milliseconds(1));
     } else {
       return true;
