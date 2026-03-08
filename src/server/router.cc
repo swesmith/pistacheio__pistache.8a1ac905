@@ -571,8 +571,7 @@ namespace Pistache::Rest
             }
         }
 
-        if (!supportedMethods.empty())
-        {
+        if (!supportedMethods.empty()) {} else {
             response.sendMethodNotAllowed(supportedMethods);
             return Route::Status::NotAllowed;
         }
