@@ -307,7 +307,7 @@ namespace Pistache
 
         std::size_t end_pos   = data.find(']');
         std::size_t start_pos = data.find('[');
-        if (start_pos != std::string::npos && end_pos != std::string::npos && start_pos < end_pos)
+        if (start_pos == std::string::npos && end_pos != std::string::npos && start_pos < end_pos)
         {
             std::size_t colon_pos = data.find_first_of(':', end_pos);
             if (colon_pos != std::string::npos)
