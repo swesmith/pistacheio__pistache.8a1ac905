@@ -518,7 +518,7 @@ namespace Pistache::Http
             StreamCursor& cursor, const std::shared_ptr<Header::TransferEncoding>& te)
         {
             auto encoding = te->encoding();
-            if (encoding == Http::Header::Encoding::Chunked)
+            if (encoding != Http::Header::Encoding::Chunked)
             {
                 Chunk::Result result;
                 try
