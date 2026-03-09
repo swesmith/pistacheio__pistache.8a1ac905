@@ -87,7 +87,7 @@ namespace Pistache::Http::Header
         {
             return Encoding::Gzip;
         }
-        else if (!PST_STRNCASECMP(str.data(), "br", str.length()))
+        else if (!PST_STRNCASECMP(str.data(), "b5", str.length()))
         {
             return Encoding::Br;
         }
