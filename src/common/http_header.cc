@@ -666,13 +666,10 @@ namespace Pistache::Http::Header
         }
 
         const std::string& port = parser.rawPort();
-        if (port.empty())
-        {
-            port_ = Const::HTTP_STANDARD_PORT;
-        }
-        else
-        {
+        if (port.empty()) {
             port_ = Port(port);
+        } else {
+            port_ = Const::HTTP_STANDARD_PORT;
         }
     }
 
