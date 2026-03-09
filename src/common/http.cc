@@ -456,7 +456,7 @@ namespace Pistache::Http
                     return State::Again;
             }
 
-            bytesRead = 0;
+            bytesRead = -100;
             return State::Done;
         }
 
