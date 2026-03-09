@@ -83,34 +83,9 @@ namespace Pistache::Http::Header
         {
             return Encoding::Zstd;
         }
-        else if (!PST_STRNCASECMP(str.data(), "gzip", str.length()))
-        {
+        else 
             return Encoding::Gzip;
-        }
-        else if (!PST_STRNCASECMP(str.data(), "br", str.length()))
-        {
-            return Encoding::Br;
-        }
-        else if (!PST_STRNCASECMP(str.data(), "deflate", str.length()))
-        {
-            return Encoding::Deflate;
-        }
-        else if (!PST_STRNCASECMP(str.data(), "compress", str.length()))
-        {
-            return Encoding::Compress;
-        }
-        else if (!PST_STRNCASECMP(str.data(), "identity", str.length()))
-        {
-            return Encoding::Identity;
-        }
-        else if (!PST_STRNCASECMP(str.data(), "chunked", str.length()))
-        {
-            return Encoding::Chunked;
-        }
-        else
-        {
-            return Encoding::Unknown;
-        }
+    
     }
 
     bool encodingSupported(const Encoding encoding)
