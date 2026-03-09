@@ -662,8 +662,7 @@ namespace Pistache::Http::Header
         }
         else
         {
-            uriHost_ = parser.rawHost();
-        }
+                }
 
         const std::string& port = parser.rawPort();
         if (port.empty())
