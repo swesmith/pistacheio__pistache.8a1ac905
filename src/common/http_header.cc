@@ -622,13 +622,10 @@ namespace Pistache::Http::Header
 
     void Expect::parseRaw(const char* str, size_t /*len*/)
     {
-        if (std::strcmp(str, "100-continue") == 0)
-        {
-            expectation_ = Expectation::Continue;
-        }
-        else
-        {
+        if (std::strcmp(str, "100-continue") == 0) {
             expectation_ = Expectation::Ext;
+        } else {
+            expectation_ = Expectation::Continue;
         }
     }
 
